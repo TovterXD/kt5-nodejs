@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String
+  role Role @default(USER)
+  passwordHash String?
+  refreshSessions RefreshSession[]
+  createdAt DateTime @default(now())
+  posts Post[]
+}
+model Post {
+  id Int @id @default(autoincrement())
+  title String
+  content String?
+  published Boolean @default(false)
+  createdAt DateTime @default(now())
+  authorId Int
+  author User @relation(fields: [authorId], references: [id])
+  tags Tag[]
+}
+model Tag {
+  id Int @id @default(autoincrement())
+  name String @unique
+  posts Post[]
+}
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+model RefreshSession {
+  id String @id
+  expiresAt DateTime
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}

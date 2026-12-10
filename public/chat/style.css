@@ -1,0 +1,17 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172534; background: #eef4f7; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1.25rem; }
+main { max-width: 44rem; margin: 3vh auto; background: white; padding: clamp(1rem, 4vw, 2.5rem); border-radius: 1rem; }
+h1, h2 { margin: .6rem 0; }
+h2 { font-size: 1.1rem; }
+form, label { display: grid; gap: .45rem; }
+form { gap: .9rem; }
+input, select, button { font: inherit; padding: .6rem .8rem; border: 1px solid #aebdc7; border-radius: .4rem; }
+button { cursor: pointer; color: #fff; background: #19516a; border-color: #19516a; }
+button:disabled { opacity: .5; cursor: default; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+#status { color: #335263; }
+#feed { min-height: 5rem; max-height: 16rem; overflow: auto; padding: .75rem; background: #f2f6f7; list-style: none; }
+#feed li { padding: .3rem; overflow-wrap: anywhere; }
+#rooms { margin-bottom: 1.5rem; }
+[hidden] { display: none !important; }

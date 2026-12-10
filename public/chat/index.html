@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чат КТ №5</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="auth.js"></script>
+  <script defer src="chat.js"></script>
+</head>
+<body><main>
+  <h1 id="heading">Вход в чат</h1>
+  <p id="status" role="status"></p>
+  <form id="auth">
+    <label>Почта<input id="email" type="email" autocomplete="username" required></label>
+    <label>Пароль<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+    <button type="submit">Войти</button>
+    <a href="register.html">Создать аккаунт</a>
+  </form>
+  <section id="chat" hidden>
+    <div class="top"><h2>Сейчас онлайн</h2><button id="exit">Выйти</button></div>
+    <ul id="users"></ul>
+    <form id="rooms"><label>Название комнаты<input id="room" maxlength="40" placeholder="Например, практика"></label>
+      <div><button value="join">Войти в комнату</button> <button id="leave" type="button" disabled>Покинуть комнату</button></div>
+    </form>
+    <h2>Сообщения</h2>
+    <ol id="feed" aria-live="polite"></ol>
+    <form id="compose">
+      <label>Куда отправить<select id="target"><option value="">Общий чат</option></select></label>
+      <label>Сообщение<input id="message" maxlength="2000" required autocomplete="off"></label>
+      <button>Отправить</button>
+    </form>
+  </section>
+</main></body></html>
